@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تحدي رمضان — Free Fire (Demo)</title>
+  <meta name="description" content="Demo Ramadan challenge for Free Fire - educational/entertainment only." />
+  <style>
+    :root{
+      --bg1:#071426; --bg2:#0f3b3a; --accent:#ffd166; --glass:rgba(255,255,255,0.04);
+      --card:#00000070; --success:#09dca4; --danger:#ff6b6b;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Tahoma, 'Cairo', sans-serif; color:#fff; min-height:100vh;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      -webkit-font-smoothing:antialiased;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 18px; border-bottom:1px solid rgba(255,255,255,0.03);
+      background: linear-gradient(90deg, rgba(255,209,102,0.03), rgba(255,255,255,0.01));
+      position:sticky; top:0; z-index:10;
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#1b6b5a,#2a9d8f);display:flex;align-items:center;justify-content:center;font-weight:700;color:#041012}
+    .title{font-weight:800;font-size:18px}
+    .subtitle{font-size:12px;opacity:0.85}
+    nav{display:flex; gap:8px}
+    .btn{background:var(--accent); color:#071012; border:none;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,0.45)}
+    .btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(255,209,102,0.12)}
+    main{display:flex;gap:18px;padding:22px;align-items:flex-start}
+    .col{flex:1;min-width:300px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.25));padding:16px;border-radius:var(--radius);box-shadow:0 12px 40px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.03)}
+    h2{margin:0 0 8px 0}
+    p.lead{margin:0 0 12px 0;color:rgba(255,255,255,0.9)}
+    .question{background:var(--card);padding:12px;border-radius:10px;margin-bottom:12px;text-align:right;direction:rtl}
+    .q-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .answers{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .answer{padding:10px;border-radius:8px;border:none;cursor:pointer;font-weight:800;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit;text-align:right}
+    .answer:focus{outline:3px solid rgba(255,209,102,0.15); outline-offset:2px}
+    .answer.correct{background:var(--success);color:#012411;border-color:transparent}
+    .answer.wrong{background:var(--danger);color:#2b0000;border-color:transparent}
+    .score{font-size:20px;color:var(--accent);font-weight:900;margin-top:10px}
+    .input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .note{font-size:13px;color:rgba(255,255,255,0.75);margin-top:8px}
+    footer{text-align:center;padding:12px;font-size:13px;color:rgba(255,255,255,0.6)}
+    /* lanterns */
+    .lanterns{position:fixed;left:8px;right:8px;top:8px;height:180px;pointer-events:none;z-index:0}
+    .lantern{position:absolute;width:80px;height:110px;transform-origin:50% 0;animation:swing 5.5s ease-in-out infinite}
+    .lantern .body{height:78%;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+    .lantern .top{height:14px;border-radius:6px 6px 0 0}
+    .lantern.gold .body{background:linear-gradient(180deg,#ffd77a,#ffb84d);color:#2c2215}
+    .lantern.small{width:56px;height:86px}
+    .lantern:nth-child(1){left:6%;animation-delay:-1s}
+    .lantern:nth-child(2){left:22%;animation-delay:0s}
+    .lantern:nth-child(3){left:78%;animation-delay:-1.5s}
+    .lantern:nth-child(4){left:60%;animation-delay:.5s}
+    @keyframes swing{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+    /* background particles */
+    .bg-particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+    .particle{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff8 0%,#fff0 40%);opacity:0.06}
+    /* responsive */
+    @media(max-width:900px){main{flex-direction:column;padding:14px}.lanterns{display:none}}
+  </style>
+</head>
+<body>
+  <!-- decorative lanterns & particles (aria-hidden) -->
+  <div class="lanterns" aria-hidden="true">
+    <div class="lantern gold" style="top:6px"><div class="top"></div><div class="body">فانوس</div></div>
+    <div class="lantern small" style="top:14px"><div class="top"></div><div class="body">🌙</div></div>
+    <div class="lantern gold" style="top:4px"><div class="top"></div><div class="body">رمضان</div></div>
+    <div class="lantern small" style="top:26px"><div class="top"></div><div class="body">✨</div></div>
+  </div>
+
+  <div class="bg-particles" aria-hidden="true">
+    <div class="particle" style="width:8px;height:8px;left:6%;top:22%;opacity:0.08"></div>
+    <div class="particle" style="width:6px;height:6px;left:18%;top:40%;opacity:0.06"></div>
+    <div class="particle" style="width:10px;height:10px;left:44%;top:14%;opacity:0.07"></div>
+    <div class="particle" style="width:7px;height:7px;left:72%;top:30%;opacity:0.05"></div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="logo">RF</div>
+      <div>
+        <div class="title">🌙 تحدي رمضان — Free Fire (Demo)</div>
+        <div class="subtitle">For educational / entertainment purposes only</div>
+      </div>
+    </div>
+    <nav>
+      <button class="btn" id="showQuizBtn" aria-controls="quizSection">Quiz</button>
+      <button class="btn secondary" id="showConvertBtn" aria-controls="convertSection">Convert</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="col">
+      <div class="card" id="quizSection" role="region" aria-label="Quiz section">
+        <h2>Answer and Earn Points ⭐</h2>
+        <p class="lead">Answer fun Free Fire questions. Each correct answer = <strong>1 point</strong>.</p>
+        <div id="questions" aria-live="polite"></div>
+        <div class="score" id="score" title="points">Points: 0</div>
+        <p class="note">Double-click the points to reset (testing only).</p>
+      </div>
+    </section>
+
+    <aside class="col">
+      <div class="card" id="convertSection" role="region" aria-label="Convert section" style="display:none">
+        <h2>Convert Points to Diamonds 💎</h2>
+        <p class="lead">Demo conversion only. No real transaction will occur.</p>
+        <label for="playerId" style="display:block;text-align:right;margin-bottom:8px">Player ID (demo)</label>
+        <input id="playerId" class="input" placeholder="أدخل معرف اللاعب" aria-label="player id">
+        <p class="note">Every 10 points = 50 diamonds (virtual demo only).</p>
+        <button class="btn" id="convertBtn">Convert Now</button>
+        <p id="convertMessage" class="note" aria-live="polite"></p>
+        <p class="note" style="margin-top:10px">You will be redirected to a demo page after conversion.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>© Demo — Not an official Free Fire service</footer>
+
+  <script>
+    /*****************************************************************
+     * Config & state
+     *****************************************************************/
+    const isRTL = true; // toggle to false to switch to LTR easily
+    document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+    document.documentElement.lang = 'ar';
+
+    // Replace exactly with the provided redirect link (demo)
+    const REDIRECT_BASE = 'https://circuitoesportivosp.com.br/NHAwdzFuN2Y0QjFxMTY=';
+
+    // Quiz data (Arabic). correct = index of correct answer (0-based)
+    const quizData = [
+      {q:"كم عدد اللاعبين في مباراة كلاسيك؟", a:["50","100"], correct:1},
+      {q:"ما اسم العملة المدفوعة في اللعبة؟", a:["Diamond","Coin"], correct:0},
+      {q:"ما اسم الشخصية الأساسية؟", a:["Adam","Alok"], correct:1},
+      {q:"ما اسم الطور السريع؟", a:["Clash Squad","Zombie Mode"], correct:0},
+      {q:"في أي سنة صدرت اللعبة؟", a:["2017","2015"], correct:0},
+      {q:"ما اسم أقوى سلاح قنص؟", a:["AWM","MP40"], correct:0},
+      {q:"كم مدة الجولة في Clash Squad تقريبًا؟", a:["10 دقائق","30 دقيقة"], correct:0},
+      {q:"ما اسم الحيوان المرافق في اللعبة؟", a:["Pet","Dog"], correct:0},
+      {q:"ما أعلى رتبة في اللعبة؟", a:["Grandmaster","Silver"], correct:0},
+      {q:"هل اللعبة باتل رويال؟", a:["نعم","لا"], correct:0},
+      {q:"ما اسم الخريطة الأولى؟", a:["Bermuda","Desert"], correct:0},
+      {q:"هل يوجد طور فردي؟", a:["نعم","لا"], correct:0},
+      {q:"كم لاعب في الفريق الواحد (سكواد)؟", a:["4","6"], correct:0},
+      {q:"هل يمكن اللعب مع أصدقاء؟", a:["نعم","لا"], correct:0}
+    ];
+
+    // state
+    let score = Number(localStorage.getItem('rf_demo_score') || 0);
+    const scoreEl = document.getElementById('score');
+    const questionsContainer = document.getElementById('questions');
+    const convertMessage = document.getElementById('convertMessage');
+
+    /*****************************************************************
+     * Small audio helper using WebAudio (graceful fallback)
+     *****************************************************************/
+    function playTone(type){
+      try{
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = type === 'correct' ? 880 : 240;
+        g.gain.value = 0.04;
+        o.connect(g); g.connect(ctx.destination);
+        o.start();
+        setTimeout(()=>{ o.stop(); ctx.close(); }, 120);
+      }catch(e){
+        // ignore audio errors (e.g., autoplay policy)
+      }
+    }
+
+    /*****************************************************************
+     * Render quiz
+     *****************************************************************/
+    function renderQuestions(){
+      questionsContainer.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const qDiv = document.createElement('div'); qDiv.className = 'question';
+        const qHead = document.createElement('div'); qHead.className = 'q-head';
+        const qText = document.createElement('div'); qText.textContent = item.q;
+        const qNum = document.createElement('div'); qNum.style.opacity = '0.8'; qNum.textContent = `س${idx+1}`;
+        qHead.appendChild(qText); qHead.appendChild(qNum);
+        qDiv.appendChild(qHead);
+
+        const answersEl = document.createElement('div'); answersEl.className = 'answers';
+        item.a.forEach((ans, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'answer';
+          btn.textContent = ans;
+          btn.setAttribute('aria-pressed','false');
+          btn.tabIndex = 0;
+          // keyboard support: Enter or Space triggers click
+          btn.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+          });
+          btn.addEventListener('click', () => {
+            if(btn.dataset.answered) return; // lock
+            btn.dataset.answered = '1';
+            // lock all answers for this question
+            Array.from(answersEl.children).forEach((c, ci) => c.dataset.answered = '1');
+            if(i === item.correct){
+              btn.classList.add('correct');
+              playTone('correct');
+              score++;
+              localStorage.setItem('rf_demo_score', score);
+              scoreEl.textContent = 'Points: ' + score;
+            } else {
+              btn.classList.add('wrong');
+              playTone('wrong');
+              // reveal correct
+              Array.from(answersEl.children).forEach((c, ci) => { if(ci === item.correct) c.classList.add('correct'); });
+            }
+          });
+          answersEl.appendChild(btn);
+        });
+
+        qDiv.appendChild(answersEl);
+        questionsContainer.appendChild(qDiv);
+      });
+    }
+
+    // initial render and score display
+    scoreEl.textContent = 'Points: ' + score;
+    renderQuestions();
+
+    // double-click to reset (testing)
+    scoreEl.addEventListener('dblclick', () => {
+      if(confirm('Reset demo score?')) {
+        score = 0;
+        localStorage.removeItem('rf_demo_score');
+        scoreEl.textContent = 'Points: 0';
+        renderQuestions();
+        convertMessage.textContent = '';
+      }
+    });
+
+    /*****************************************************************
+     * Show/hide sections
+     *****************************************************************/
+    const quizSection = document.getElementById('quizSection');
+    const convertSection = document.getElementById('convertSection');
+    document.getElementById('showQuizBtn').addEventListener('click', () => {
+      quizSection.style.display = 'block'; convertSection.style.display = 'none';
+    });
+    document.getElementById('showConvertBtn').addEventListener('click', () => {
+      quizSection.style.display = 'none'; convertSection.style.display = 'block';
+    });
+
+    /*****************************************************************
+     * Conversion logic (demo)
+     *****************************************************************/
+    const convertBtn = document.getElementById('convertBtn');
+    const playerIdInput = document.getElementById('playerId');
+
+    convertBtn.addEventListener('click', () => {
+      convertMessage.textContent = '';
+      const id = (playerIdInput.value || '').trim();
+      if(!id){
+        convertMessage.textContent = '⛔ الرجاء إدخال معرف اللاعب (demo only)';
+        return;
+      }
+      if(score < 10){
+        convertMessage.textContent = '⚠️ تحتاج على الأقل 10 نقاط للتحويل';
+        return;
+      }
+
+      // confirmation UX
+      convertMessage.textContent = '⏳ Preparing demo redirect...';
+      // small delay for UX
+      setTimeout(() => {
+        // append safe demo params
+        const href = REDIRECT_BASE + '?demo_id=' + encodeURIComponent(id) + '&points=' + encodeURIComponent(score);
+        // use location.href for redirect
+        window.location.href = href;
+      }, 700);
+    });
+
+    /*****************************************************************
+     * Accessibility hint: focus first answer for keyboard users
+     *****************************************************************/
+    window.addEventListener('load', () => {
+      const firstAnswer = document.querySelector('.answer');
+      if(firstAnswer) firstAnswer.focus();
+    });
+  </script>
+</body>
+                                                            </html>
